@@ -1,0 +1,54 @@
+name: OS Lab - Assignment 8 (Shell Programming)
+
+on:
+  workflow_dispatch:
+    inputs:
+      program:
+        description: "Select the shell program"
+        required: true
+        type: choice
+        options:
+          - q1.sh
+          - q2.sh
+          - q3.sh
+          - q4.sh
+          - q5.sh
+          - q6.sh
+      value1:
+        description: "First input (n / first integer)"
+        required: true
+        type: string
+      value2:
+        description: "Second input (used by q2 and q5)"
+        required: false
+        type: string
+
+jobs:
+  run-program:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run selected shell program
+        env:
+          PROGRAM: ${{ inputs.program }}
+          VALUE1: ${{ inputs.value1 }}
+          VALUE2: ${{ inputs.value2 }}
+        run: |
+          case "$PROGRAM" in
+            q1.sh|q3.sh|q4.sh|q6.sh)
+              printf '%s\n' "$VALUE1" | bash "Assignment_8/$PROGRAM"
+              ;;
+            q2.sh|q5.sh)
+              if [ -z "$VALUE2" ]; then
+                echo "This program requires both value1 and value2."
+                exit 1
+              fi
+              printf '%s %s\n' "$VALUE1" "$VALUE2" | bash "Assignment_8/$PROGRAM"
+              ;;
+            *)
+              echo "Unknown program: $PROGRAM"
+              exit 1
+              ;;
+          esac
