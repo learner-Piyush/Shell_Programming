@@ -1,0 +1,35 @@
+name: OS Lab - Assignment 9 (Shell Programming)
+
+on:
+  workflow_dispatch:
+    inputs:
+      program:
+        description: "Select the shell program to run"
+        required: true
+        type: choice
+        options:
+          - q1.sh
+          - q2.sh
+          - q3.sh
+          - q4.sh
+          - q5.sh
+          - q6.sh
+      input_data:
+        description: "Enter input values (space-separated where applicable)"
+        required: false
+        type: string
+        default: ""
+
+jobs:
+  run-program:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run selected shell program
+        env:
+          PROGRAM: ${{ inputs.program }}
+          INPUT_DATA: ${{ inputs.input_data }}
+        run: |
+          printf '%s\n' "$INPUT_DATA" | bash "Assignment_9/$PROGRAM"
